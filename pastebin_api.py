@@ -38,15 +38,17 @@ def post_new_paste(title, body_text, expiration='N', listed=True):
     }
     
     # send the POST request and get the response
+    print('Posting new paste to PasteBin...', end='')
     resp_msg = requests.post(PASTEBIN_API_POST_URL, data=params)
     
     # check whether the request was succesful
     if resp_msg.status_code == requests.codes.ok:
-        print(f'New paste created: {resp_msg.text}')
+        print('success')
         return resp_msg.text
     else:
-        print(f'Request failed: {resp_msg.text}')
-        print(f'Status code: {resp_msg.status_code}({resp_msg.reason})')
+        print('failure')
+        print(f'Response code: {resp_msg.status_code} ({resp_msg.reason})')
+        print(resp_msg.text)
         
     return
 

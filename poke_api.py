@@ -41,13 +41,13 @@ def get_pokemon_info(pokemon_name):
     # TODO: If the GET request was successful, convert the JSON-formatted message body text to a dictionary and return it    
     # check if request was succesful
     if resp_msg.status_code == requests.codes.ok:
-        print(f'Success')
+        print('success')
         # return dictionary of pokemon 
         return resp_msg.json()
     # TODO: If the GET request failed, print the error reason and return None    
     else:
-        print('Failure.')
-        print(f'Response code: {resp_msg.status_code}({resp_msg.reason})')
+        print('failure')
+        print(f'Response code: {resp_msg.status_code} ({resp_msg.reason})')
 
     return
 

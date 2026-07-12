@@ -18,7 +18,7 @@ def main():
     poke_info = poke_api.get_pokemon_info(poke_name)
     if poke_info is not None:
         paste_title, paste_body = get_paste_data(poke_info)
-        paste_url = pastebin_api.post_new_paste(paste_title, paste_body, '1M')
+        paste_url = pastebin_api.post_new_paste(paste_title, paste_body, '1M', False)
         print(paste_url)
 
 def get_pokemon_name():
@@ -28,8 +28,12 @@ def get_pokemon_name():
     Returns:
         str: Pokemon name
     """
-    # TODO: Function body
-    return
+    if len(sys.argv) >= 2:
+        return sys.argv[1]
+    else:
+        print('Error: Pokemon name not specified.')
+        print('Usage: python pokemon_paste.py poke_name')
+        sys.exit(1)
 
 def get_paste_data(pokemon_info):
     """Builds the title and body text for a PasteBin paste that lists a Pokemon's abilities.
@@ -40,9 +44,13 @@ def get_paste_data(pokemon_info):
     Returns:
         (str, str): Title and body text for the PasteBin paste
     """    
-    # TODO: Build the paste title
-    # TODO: Build the paste body text
-    return # (title, body_text)
+    name = pokemon_info['name'].capitalize()
+    title = f"{name}'s Abilities"
+
+    ability_names = [a['ability']['name'] for a in pokemon_info['abilities']]
+    body_text = '\n'.join(f'- {ability}' for ability in ability_names)
+
+    return title, body_text
 
 if __name__ == '__main__':
     main()
